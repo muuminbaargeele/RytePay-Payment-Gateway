@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RytePay Payment Gateway</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://rytepay.transactiongateway.com/token/Collect.js"
+        data-tokenization-key="" // TODO: Add tokenization key
+        data-variant="inline"
+        data-price="1.00"
+        data-country="US"
+        data-currency="USD"
+    ></script>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>RytePay Payment Gateway</h1>
+            <p class="subtitle">Secure payment processing with Collect.js</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="tabs">
+            <button class="tab active" data-tab="inline" onclick="switchTab('inline')">
+                <span class="tab-icon">&#9634;</span> Pay (Inline)
+            </button>
+            <button class="tab" data-tab="lightbox" onclick="switchTab('lightbox')">
+                <span class="tab-icon">&#9635;</span> Pay (Lightbox)
+            </button>
+            <button class="tab" data-tab="status" onclick="switchTab('status')">
+                <span class="tab-icon">&#9776;</span> Get Status
+            </button>
+            <button class="tab" data-tab="refund" onclick="switchTab('refund')">
+                <span class="tab-icon">&#8634;</span> Refund
+            </button>
+        </nav>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+
+            <!-- ===== PAY INLINE TAB ===== -->
+            <div class="tab-panel active" id="panel-inline">
+                <div class="panel-card">
+                    <h2>Pay with Card (Inline)</h2>
+                    <p class="panel-desc">Card fields are embedded securely in your form using Collect.js iframes.</p>
+
+                    <form id="inlineForm" onsubmit="return false;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="inlineAmount">Amount ($)</label>
+                                <input type="number" id="inlineAmount" placeholder="10.00" step="0.01" min="0.01" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="inlineFirstName">First Name</label>
+                                <input type="text" id="inlineFirstName" placeholder="Jane" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="inlineLastName">Last Name</label>
+                                <input type="text" id="inlineLastName" placeholder="Doe" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="inlineEmail">Email</label>
+                                <input type="email" id="inlineEmail" placeholder="jane@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="inlineAddress">Address</label>
+                                <input type="text" id="inlineAddress" placeholder="123 Main St">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="inlineZip">Zip Code</label>
+                                <input type="text" id="inlineZip" placeholder="12345" required>
+                            </div>
+                        </div>
+
+                        <div class="card-fields-section">
+                            <h3>Card Information</h3>
+                            <div class="form-row">
+                                <div class="form-group collectjs-field-wrapper">
+                                    <label>Card Number</label>
+                                    <div id="ccnumber" class="collectjs-field"></div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group collectjs-field-wrapper">
+                                    <label>Expiration Date</label>
+                                    <div id="ccexp" class="collectjs-field"></div>
+                                </div>
+                                <div class="form-group collectjs-field-wrapper">
+                                    <label>CVV</label>
+                                    <div id="cvv" class="collectjs-field"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-success btn-lg" id="inlinePayButton">
+                            Pay Now
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ===== PAY LIGHTBOX TAB ===== -->
+            <div class="tab-panel" id="panel-lightbox">
+                <div class="panel-card">
+                    <h2>Pay with Card (Lightbox)</h2>
+                    <p class="panel-desc">A secure popup will appear for the customer to enter card details.</p>
+
+                    <form id="lightboxForm" onsubmit="return false;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="lightboxAmount">Amount ($)</label>
+                                <input type="number" id="lightboxAmount" placeholder="10.00" step="0.01" min="0.01" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="lightboxFirstName">First Name</label>
+                                <input type="text" id="lightboxFirstName" placeholder="Jane" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lightboxLastName">Last Name</label>
+                                <input type="text" id="lightboxLastName" placeholder="Doe" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="lightboxEmail">Email</label>
+                                <input type="email" id="lightboxEmail" placeholder="jane@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="lightboxAddress">Address</label>
+                                <input type="text" id="lightboxAddress" placeholder="123 Main St">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="lightboxZip">Zip Code</label>
+                                <input type="text" id="lightboxZip" placeholder="12345" required>
+                            </div>
+                        </div>
+
+                        <div class="lightbox-info">
+                            <span class="info-icon">&#128274;</span>
+                            <p>Clicking the button below will open a secure lightbox where the customer enters their card details. No card data touches your site.</p>
+                        </div>
+
+                        <button type="button" class="btn btn-success btn-lg" id="lightboxPayButton">
+                            Open Secure Payment
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ===== GET STATUS TAB ===== -->
+            <div class="tab-panel" id="panel-status">
+                <div class="panel-card">
+                    <h2>Get Transaction Status</h2>
+                    <p class="panel-desc">Look up a transaction by its ID to check the current status.</p>
+
+                    <form id="statusForm" onsubmit="return false;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="statusTransactionId">Transaction ID</label>
+                                <input type="text" id="statusTransactionId" placeholder="e.g. 1234567890" required>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-lg" onclick="getTransactionStatus()">
+                            Check Status
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ===== REFUND TAB ===== -->
+            <div class="tab-panel" id="panel-refund">
+                <div class="panel-card">
+                    <h2>Refund a Transaction</h2>
+                    <p class="panel-desc">Refund a previously settled transaction. Set amount to 0.00 for a full refund.</p>
+
+                    <form id="refundForm" onsubmit="return false;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="refundTransactionId">Transaction ID</label>
+                                <input type="text" id="refundTransactionId" placeholder="e.g. 1234567890" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="refundAmount">Amount ($) — 0.00 = full refund</label>
+                                <input type="number" id="refundAmount" placeholder="0.00" step="0.01" min="0" value="0.00">
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-danger btn-lg" onclick="processRefund()">
+                            Process Refund
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Panel -->
+        <div class="result-panel" id="resultPanel" style="display:none;">
+            <div class="result-header" id="resultHeader">
+                <span id="resultTitle">Result</span>
+                <button class="result-close" onclick="closeResult()">&times;</button>
+            </div>
+            <div class="result-body" id="resultBody"></div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay" style="display:none;">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+
+        <!-- Test Info -->
+        <div class="test-info">
+            <h3>Test Card Details</h3>
+            <div class="test-grid">
+                <div><strong>Visa:</strong> 4111111111111111</div>
+                <div><strong>MasterCard:</strong> 5431111111111111</div>
+                <div><strong>Expiration:</strong> 10/25</div>
+                <div><strong>CVV:</strong> 999</div>
+                <div><strong>Decline:</strong> Amount &lt; 1.00</div>
+                <div><strong>AVS Match:</strong> Address=888, Zip=77777</div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>RytePay Payment Gateway Demo &mdash; For testing and development only</p>
+        </footer>
+    </div>
+
+    <!-- External Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
